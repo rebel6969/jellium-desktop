@@ -26,7 +26,7 @@ use jfn_playback::sink_core::RunningSink;
 use crate::host_window::{Command, HostWindow};
 use crate::platform::win_clamp_window_geometry;
 
-fn win_pump() {}
+const fn win_pump() {}
 
 /// The `CF_UNICODETEXT` on the already-open clipboard; `None` when it holds
 /// none.
@@ -157,7 +157,7 @@ fn win_shell_open(target: &OsStr) -> windows::core::Result<()> {
         nShow: SW_SHOWNORMAL.0,
         ..Default::default()
     };
-    unsafe { ShellExecuteExW(&mut info) }
+    unsafe { ShellExecuteExW(&raw mut info) }
 }
 
 use jfn_platform_abi::{
